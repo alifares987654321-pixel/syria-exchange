@@ -1,107 +1,17 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أسعار الصرف في سوريا</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef3f8;color:#17324d;font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(135deg,#123153,#245f9d);color:white;padding:24px 16px 32px}
-main{max-width:850px;margin:auto}
-h1{font-size:26px;margin:0 0 8px}
-h2{font-size:20px;margin:0 0 12px}
-p{line-height:1.7}
-.muted{font-size:13px;opacity:.8}
-section{background:white;margin:14px 12px;padding:18px;border-radius:18px}
-.hero{background:#173e68;color:white;border-radius:18px;padding:20px;margin-bottom:12px}
-.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.rate{background:#eaf1f8;border-radius:14px;padding:14px}
-.name{font-weight:bold;margin-bottom:10px}
-.prices{display:flex;gap:12px;justify-content:space-between}
-.prices span{display:block;font-size:12px;opacity:.8}
-.prices b{font-size:21px;display:block;margin-top:5px}
-.buy{color:#16835c}
-.sell{color:#b45b19}
-.hero .buy{color:#8ce8c4}
-.hero .sell{color:#ffd49b}
-label{display:block;margin:10px 0 5px}
-input,select,button{font:inherit;width:100%;padding:12px;border:1px solid #ccd8e3;border-radius:10px}
-button{background:#176b83;color:white;border:0;margin-top:12px;cursor:pointer}
-#wheel{width:140px;height:140px;border-radius:50%;margin:16px auto;background:conic-gradient(#187e94 0 25%,#e9aa42 25% 50%,#438d70 50% 75%,#6979ae 75%);border:5px solid #dbe5ef;transition:transform 1.2s}
-#result{font-size:21px;font-weight:bold;margin-top:12px}
-</style>
-</head>
-<body>
-<header><main><h1>أسعار الصرف في سوريا</h1>
-نشرة العملات وحاسبة التحويل</main></header>
-<main>
-<section>
-<h2>أسعار العملات</h2>
-<p class="muted" id="status">جارٍ تحميل الأسعار...</p>
-<div id="usd"></div>
-<div class="rates" id="others"></div>
-<p class="muted">الأسعار بالليرة السورية الجديدة، وتُحدّث يدويًا.</p>
-</section>
-<section>
-<h2>حاسبة العملات</h2>
-<label for="amount">المبلغ</label>
-<input id="amount" type="number" min="0" value="1">
-<label for="currency">العملة</label>
-<select id="currency"></select>
-<label for="side">السعر المستخدم</label>
-<select id="side"><option value="buy">شراء</option><option value="sell">مبيع</option></select>
-<div id="result"></div>
-</section>
-<section>
-<h2>عجلة أسئلة العملات</h2>
-<div id="wheel"></div>
-<button id="spin">لف العجلة</button>
-<p id="question"></p>
-</section>
-</main>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أسعار الصرف في سوريا</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#142b40;font-family:Tahoma,Arial,sans-serif;line-height:1.7}header{background:#12334a;color:white;padding:24px 16px;text-align:center}h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 12px}main{max-width:760px;margin:auto;padding:16px}.card{background:white;border:1px solid #dce5ec;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #12334a09}.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.rate{background:#f7fafc;border-radius:12px;padding:12px}.rate b{display:block;font-size:18px}.buy{color:#08734c}.sell{color:#a64b15}.muted{color:#526779;font-size:13px}label{display:block;font-size:14px;margin:8px 0 3px}input,select,button{font:inherit;border:1px solid #bdcbd6;border-radius:9px;padding:9px;width:100%;background:white;color:#142b40}button{background:#176b87;color:white;border:0;cursor:pointer;margin-top:10px}button.secondary{background:#e7eff5;color:#12334a}details summary{cursor:pointer;font-weight:bold} .result{font-size:21px;font-weight:bold;margin-top:10px;overflow-wrap:anywhere} .wheel{width:180px;height:180px;border-radius:50%;margin:12px auto;background:conic-gradient(#167a91 0 90deg,#e3a23c 90deg 180deg,#428d69 180deg 270deg,#6b75a6 270deg);border:6px solid #e2e8f0;display:grid;place-items:center;color:white;font-weight:bold}.center{text-align:center}footer{text-align:center;font-size:12px;color:#526779;padding:10px}
+</style><header><h1>أسعار الصرف في سوريا</h1><div>نشرة العملات وحاسبة التحويل</div></header><main>
+<section class="card"><h2>أسعار العملات</h2><div id="stamp" class="muted">لم تُحدّث الأسعار بعد</div><div class="rates" id="rates"></div><p class="muted">الأسعار بالليرة السورية، وتُدخل يدوياً من مصدر موثوق. لا يوجد تحديث تلقائي في هذه النسخة.</p></section>
+<section class="card"><h2>حاسبة العملات</h2><label for="amount">المبلغ</label><input id="amount" type="number" min="0" value="1"><label for="currency">العملة</label><select id="currency"><option value="USD">الدولار الأمريكي</option><option value="EUR">اليورو</option><option value="TRY">الليرة التركية</option></select><label for="side">السعر المستخدم</label><select id="side"><option value="buy">شراء</option><option value="sell">مبيع</option></select><div id="result" class="result" aria-live="polite"></div></section>
+<section class="card"><h2>عجلة أسئلة العملات</h2><div class="wheel">لفّ العجلة</div><button id="spin">اسحب سؤالاً مجاناً</button><p id="question" aria-live="polite"></p><button class="secondary" id="answer" hidden>إظهار الجواب</button><p id="solution"></p></section>
+<section class="card"><h2>توقعات الغد</h2><p class="muted">تجربة محلية على هذا الجهاز فقط، وليست تصويتاً مشتركاً بين الزوار.</p><label for="prediction">توقعك لسعر مبيع الدولار غداً</label><input type="number" id="prediction" min="0" placeholder="السعر بالليرة"><button id="savevote">حفظ التوقع</button><p id="votemsg" aria-live="polite"></p></section>
+<section class="card"><details><summary>تحديث الأسعار — إعدادات تجريبية</summary><p class="muted">هذه النسخة تحفظ التعديل على جهازك فقط. لا تنشر التغييرات تلقائياً للمتابعين.</p><div id="edit"></div><button id="save">حفظ الأسعار</button><p id="savemsg" aria-live="polite"></p></details></section>
+<section class="card"><h2>مشاركة الموقع</h2><button id="share">مشاركة الرابط</button><p class="muted" id="sharemsg"></p></section></main><footer>نسخة تجريبية — أسعار الصرف في سوريا</footer>
 <script>
-const names={USD:"الدولار الأمريكي",EUR:"اليورو",TRY:"الليرة التركية",SAR:"الريال السعودي",EGP:"الجنيه المصري"};
-const $=id=>document.getElementById(id);
-let rates={},angle=0;
-const fmt=n=>Number(n).toLocaleString("ar-SY",{maximumFractionDigits:2});
-function calc(){
- const r=rates[$("currency").value];
- const a=Number($("amount").value);
- $("result").textContent=r&&a>=0?fmt(a*r[$("side").value])+" ليرة سورية":"—";
-}
-function render(){
- $("usd").innerHTML="";
- $("others").innerHTML="";
- $("currency").innerHTML="";
- for(const [k,n] of Object.entries(names)){
-  const r=rates[k];
-  if(!r)continue;
-  const el=document.createElement("div");
-  el.className=k==="USD"?"hero":"rate";
-  el.innerHTML=`<div class="name">${n}</div><div class="prices"><div class="buy"><span>شراء</span><b>${fmt(r.buy)}</b></div><div class="sell"><span>مبيع</span><b>${fmt(r.sell)}</b></div></div>`;
-  $(k==="USD"?"usd":"others").appendChild(el);
-  $("currency").add(new Option(n,k));
- }
- calc();
-}
-async function load(){
- try{
-  const res=await fetch("./prices.json",{cache:"no-store"});
-  if(!res.ok)throw Error();
-  rates=await res.json();
-  render();
-  $("status").textContent="الأسعار المعروضة من نشرة الموقع";
- }catch(e){$("status").textContent="تعذّر تحميل الأسعار. حاول تحديث الصفحة."}
-}
-["amount","currency","side"].forEach(id=>$(id).addEventListener("input",calc));
-const qs=["ما رمز الدولار الأمريكي؟","ما عملة السعودية؟","ما رمز اليورو؟","ما عملة مصر؟","ما رمز الليرة التركية؟"];
-$("spin").onclick=()=>{
- angle+=720+Math.floor(Math.random()*360);
- $("wheel").style.transform=`rotate(${angle}deg)`;
- $("question").textContent=qs[Math.floor(Math.random()*qs.length)];
-};
-load();
-</script>
-</body>
-</html>
+const currencies=[['USD','الدولار الأمريكي'],['EUR','اليورو'],['TRY','الليرة التركية']];let rates={};let stamp='';try{let s=JSON.parse(localStorage.getItem('rates-v1')||'{}');rates=s.rates||{};stamp=s.stamp||''}catch(e){}const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('ar-SY',{maximumFractionDigits:4}).format(n);
+function render(){ $('rates').innerHTML=currencies.map(([k,n])=>`<div class="rate"><b>${n}</b><div class="buy">شراء: ${rates[k]?.buy!=null?fmt(rates[k].buy):'—'}</div><div class="sell">مبيع: ${rates[k]?.sell!=null?fmt(rates[k].sell):'—'}</div></div>`).join('');$('stamp').textContent=stamp?'آخر تحديث: '+stamp:'لم تُحدّث الأسعار بعد';calc()}
+function calc(){let r=rates[$('currency').value]?.[$('side').value],a=Number($('amount').value);$('result').textContent=r!=null&&$('amount').value!==''&&a>=0?fmt(a*r)+' ليرة سورية':'أدخل سعراً أولاً من إعدادات التحديث'}
+$('edit').innerHTML=currencies.map(([k,n])=>`<b>${n}</b><label>شراء<input type="number" min="0" step="any" id="${k}buy"></label><label>مبيع<input type="number" min="0" step="any" id="${k}sell"></label>`).join('');currencies.forEach(([k])=>['buy','sell'].forEach(s=>$(k+s).value=rates[k]?.[s]??''));
+$('save').onclick=()=>{let next={};for(let [k] of currencies){next[k]={};for(let s of ['buy','sell']){let v=$(k+s).value;if(v!==''&&(!Number.isFinite(Number(v))||Number(v)<=0)){$('savemsg').textContent='أدخل أسعاراً موجبة.';return}if(v!=='')next[k][s]=Number(v)}}rates=next;stamp=new Date().toLocaleString('ar-SY');try{localStorage.setItem('rates-v1',JSON.stringify({rates,stamp}));$('savemsg').textContent='تم الحفظ على هذا الجهاز.'}catch(e){$('savemsg').textContent='تعذر الحفظ الدائم؛ التعديل لهذه الجلسة فقط.'}render()};['amount','currency','side'].forEach(k=>$(k).addEventListener('input',calc));
+const qs=[['ما رمز الدولار الأمريكي؟','USD'],['ما اسم عملة الاتحاد الأوروبي المشتركة؟','اليورو'],['ما رمز الليرة التركية؟','TRY'],['إذا كان سعر الدولار 100 ليرة افتراضياً، فكم يساوي دولاران؟','200 ليرة']];let current=0;$('spin').onclick=()=>{current=Math.floor(Math.random()*qs.length);$('question').textContent=qs[current][0];$('solution').textContent='';$('answer').hidden=false};$('answer').onclick=()=>{$('solution').textContent='الجواب: '+qs[current][1]};$('savevote').onclick=()=>{let v=$('prediction').value;if(!v||Number(v)<=0){$('votemsg').textContent='أدخل سعراً موجباً.';return}try{localStorage.setItem('prediction',v);$('votemsg').textContent='تم حفظ توقعك على هذا الجهاز.'}catch(e){$('votemsg').textContent='تعذر الحفظ على هذا الجهاز.'}};try{$('prediction').value=localStorage.getItem('prediction')||''}catch(e){}$('share').onclick=async()=>{if(!location.href.startsWith('https://')){$('sharemsg').textContent='انشر الموقع على استضافة أولاً للحصول على رابط عام.';return}try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);$('sharemsg').textContent='تم نسخ الرابط.'}else $('sharemsg').textContent=location.href}catch(e){$('sharemsg').textContent='يمكنك نسخ الرابط من شريط العنوان.'}};render();
+</script></html>
