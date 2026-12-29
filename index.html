@@ -15,3 +15,16 @@ $('edit').innerHTML=currencies.map(([k,n])=>`<b>${n}</b><label>شراء<input ty
 $('save').onclick=()=>{let next={};for(let [k] of currencies){next[k]={};for(let s of ['buy','sell']){let v=$(k+s).value;if(v!==''&&(!Number.isFinite(Number(v))||Number(v)<=0)){$('savemsg').textContent='أدخل أسعاراً موجبة.';return}if(v!=='')next[k][s]=Number(v)}}rates=next;stamp=new Date().toLocaleString('ar-SY');try{localStorage.setItem('rates-v1',JSON.stringify({rates,stamp}));$('savemsg').textContent='تم الحفظ على هذا الجهاز.'}catch(e){$('savemsg').textContent='تعذر الحفظ الدائم؛ التعديل لهذه الجلسة فقط.'}render()};['amount','currency','side'].forEach(k=>$(k).addEventListener('input',calc));
 const qs=[['ما رمز الدولار الأمريكي؟','USD'],['ما اسم عملة الاتحاد الأوروبي المشتركة؟','اليورو'],['ما رمز الليرة التركية؟','TRY'],['إذا كان سعر الدولار 100 ليرة افتراضياً، فكم يساوي دولاران؟','200 ليرة']];let current=0;$('spin').onclick=()=>{current=Math.floor(Math.random()*qs.length);$('question').textContent=qs[current][0];$('solution').textContent='';$('answer').hidden=false};$('answer').onclick=()=>{$('solution').textContent='الجواب: '+qs[current][1]};$('savevote').onclick=()=>{let v=$('prediction').value;if(!v||Number(v)<=0){$('votemsg').textContent='أدخل سعراً موجباً.';return}try{localStorage.setItem('prediction',v);$('votemsg').textContent='تم حفظ توقعك على هذا الجهاز.'}catch(e){$('votemsg').textContent='تعذر الحفظ على هذا الجهاز.'}};try{$('prediction').value=localStorage.getItem('prediction')||''}catch(e){}$('share').onclick=async()=>{if(!location.href.startsWith('https://')){$('sharemsg').textContent='انشر الموقع على استضافة أولاً للحصول على رابط عام.';return}try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);$('sharemsg').textContent='تم نسخ الرابط.'}else $('sharemsg').textContent=location.href}catch(e){$('sharemsg').textContent='يمكنك نسخ الرابط من شريط العنوان.'}};render();
 </script></html>
+<script>
+fetch('./prices.json', {cache: 'no-store'})
+  .then(r => r.json())
+  .then(data => {
+    rates = data;
+    stamp = new Date().toLocaleString('ar-SY');
+    render();
+    calc();
+  })
+  .catch(() => {
+    console.log('تعذر تحميل الأسعار');
+  });
+</script>
