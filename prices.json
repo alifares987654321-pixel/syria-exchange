@@ -1,5 +1,5 @@
 {
-  "USD": {"buy": 0, "sell": 0},
-  "EUR": {"buy": 0, "sell": 0},
-  "TRY": {"buy": 0, "sell": 0}
+  "USD": {"buy": 142.00, "sell": 143.00},
+  "EUR": {"buy": 150.90, "sell": 150.90},
+  "TRY": {"buy": 2.73, "sell": 2.73}
 }
